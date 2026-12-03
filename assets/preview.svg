@@ -21,7 +21,7 @@
 
     <circle cx="92" cy="483" r="7" fill="#9ece6a"/>
     <text x="114" y="490">Counts active time only</text>
-    <text x="114" y="518" font-size="17" fill="#565f89">20 s away from the keys = rested</text>
+    <text x="114" y="518" font-size="17" fill="#565f89">5 min away from the keys = rested</text>
 
     <circle cx="92" cy="573" r="7" fill="#9ece6a"/>
     <text x="114" y="580">Quiet in calls</text>

@@ -30,7 +30,7 @@ This installs it at `~/.config/omarchy/plugins/a-b.eyebreak` and puts the eye ic
 | Blink nudge | every 10 min of active use | A small card with a blinking eye for 3 s |
 | Look-far break | every 20 min of active use | "Look ~6 m (20 ft) away" with a 20 s countdown |
 
-- **Active time only.** 20 s without keyboard or mouse input counts as a rest and restarts both clocks. Apps that keep the screen awake (a playing video, a call) keep you counted as present. Suspend also counts as a rest.
+- **Active time only.** 5 min without keyboard or mouse input counts as a rest and restarts both clocks; shorter pauses, such as reading, still count as screen time. Apps that keep the screen awake (a playing video, a call) keep you counted as present. Suspend also counts as a rest.
 - **Quiet when it should be.** While notifications are in Do Not Disturb, or while a screen share is running, a due blink nudge is skipped and a due look-far break waits. The break shows once DND or the share ends; DND is re-checked once a minute.
 - **On every screen, out of the way.** Each card lands at a random spot near the middle of each screen, above fullscreen apps. Cards never take keyboard focus and are click-through unless you turn on click to dismiss.
 - **Matches your theme.** Cards, the menu and the bar icon use the current Omarchy theme colours, light or dark, and change with it when you switch themes.
@@ -90,9 +90,9 @@ The 10-minute blink interval is this plugin's choice, not a published guideline.
 - A pause is forgotten when the shell restarts.
 - The time in the menu and tooltip moves in 5 s steps while you are active. It holds still while you are idle, because idle time does not count.
 - "Until tomorrow" always ends at 06:00.
-- Do Not Disturb is read with `omarchy-shell notifications dndState`, so "snooze all notifications" is not detected. If that command does not answer within 3 s, the reminder shows anyway.
+- Do Not Disturb is read with `omarchy-shell notifications isDnd`, so "snooze all notifications" is not detected. If that command does not answer within 3 s, the reminder shows anyway.
 - Screen sharing is detected the way Omarchy's notifications detect it: a portal video stream named `xdph-streaming-*`.
-- There is no lock-screen hook for third-party plugins. Locking leaves you idle, which restarts the clocks anyway.
+- There is no lock-screen hook for third-party plugins. Locked for 5 min or more, you are idle, which restarts the clocks anyway.
 - English only.
 - Untested: click to dismiss with a real mouse, and dragging the sliders. Reports are welcome.
 

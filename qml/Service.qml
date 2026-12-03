@@ -30,12 +30,13 @@ Item {
 
   function applySettings(values) { settings = values || {} }
 
-  // ---- Idle: 20 s without input is a rest. Inhibitors (video, calls) keep
-  // the user counted as present, so watching still needs breaks.
+  // ---- Idle: 5 min without input is a rest. Shorter gaps (reading, thinking)
+  // still count as screen time. Inhibitors (video, calls) keep the user
+  // counted as present, so watching still needs breaks.
   readonly property bool userIdle: idleMonitor.isIdle
   IdleMonitor {
     id: idleMonitor
-    timeout: 20
+    timeout: 300
     respectInhibitors: true
   }
   onUserIdleChanged: {
@@ -111,7 +112,7 @@ Item {
   Process {
     id: dndProc
     // No -q: it silences the answer too, which reads as DND off.
-    command: ["omarchy-shell", "notifications", "dndState"]
+    command: ["omarchy-shell", "notifications", "isDnd"]
     stdout: StdioCollector {
       onStreamFinished: root.finishCheck(text.trim() === "on")
     }
